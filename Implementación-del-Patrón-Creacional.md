@@ -1,6 +1,6 @@
 # Implementación del Patrón Creacionla
 
-### Módulo: Procesamiento de Reservas
+### Módulo: Crear Pedido
 
 **Problema:** ...
 
