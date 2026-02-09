@@ -1,4 +1,4 @@
-# Implementación del Patrón Creacionla
+# Implementación del Patrón Creacional
 
 ### Módulo: Crear Pedido
 
