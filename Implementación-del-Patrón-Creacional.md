@@ -22,3 +22,6 @@ OrderItemBuilder() \
         .set_quantity(quantity) \
         .build()
 ```
+**Diagrama De Clases**
+
+<img width="1404" height="1004" alt="image" src="https://github.com/user-attachments/assets/9d55c9ef-8056-4d07-969b-02f7fbb56062" />
