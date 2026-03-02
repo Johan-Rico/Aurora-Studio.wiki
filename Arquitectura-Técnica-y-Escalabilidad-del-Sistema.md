@@ -102,7 +102,7 @@ El sistema ya está diseñado para funcionar detrás de un API Gateway por estas
 
 Es la más compleja porque integra validación, cálculo de duración, disponibilidad, construcción de entidad compleja, persistencia y notificación.
 
-<img width="1529" height="830" alt="image" src="https://github.com/user-attachments/assets/4f637643-f4a5-49c4-9db2-ddfb595dba11" />
+<img height="730" alt="image" src="https://github.com/user-attachments/assets/4f637643-f4a5-49c4-9db2-ddfb595dba11" />
 
 
 ## 4. Decisiones técnicas clave
