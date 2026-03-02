@@ -2,14 +2,15 @@
 
 ## 1. Justificación de la estructura de carpetas
 
-Esta estructura se eligió para responder una pregunta simple: **"cuando quiera cambiar algo, ¿dónde debo tocar sin romper todo?"**.
+La organización del proyecto sigue una **arquitectura por capas** y una **separación explícita de responsabilidades**.
 
-La idea es dividir el sistema por responsabilidades:
-- una parte para configurar,
-- una parte para reglas del negocio,
-- una parte para casos de uso,
-- una parte para detalles técnicos,
-- y una parte para entrada/salida (web/API).
+El objetivo técnico de esta estructura es:
+- reducir acoplamiento entre componentes,
+- aislar la lógica de negocio de detalles de infraestructura,
+- mejorar mantenibilidad y capacidad de pruebas,
+- y permitir escalabilidad horizontal y funcional.
+
+La distribución de carpetas responde a un modelo en cinco bloques: **configuración**, **dominio**, **aplicación**, **infraestructura** y **presentación**.
 
 ### 1.1 `aurora_studio/` (configuración global)
 
@@ -18,33 +19,42 @@ Aquí vive la configuración del proyecto Django:
 - `urls.py`
 - `wsgi.py` / `asgi.py`
 
-**Qué se cambia aquí:** variables de entorno, apps instaladas, rutas principales.
-**Qué NO debería ir aquí:** reglas de negocio de reservas.
+**Responsabilidad técnica:** inicialización del framework, parámetros globales y enrutamiento raíz.
 
-> Ejemplo: activar DRF o cambiar configuración de correo es de esta carpeta.
+**Incluye:**
+- registro de apps y middleware,
+- settings de base de datos y correo,
+- bootstrap WSGI/ASGI,
+- punto de entrada de URLConf.
+
+No debe contener lógica de dominio ni reglas de negocio.
 
 ### 1.2 `aurora_studio_app/models.py` + `aurora_studio_app/domain/` (núcleo del negocio)
 
-Aquí está el "qué es" el sistema:
+Aquí se define el modelo conceptual y los contratos del dominio:
 - Modelos de datos (`Cliente`, `Servicio`, `Reserva`, `DetalleCita`, `Disponibilidad`).
 - Contratos (`domain/interfaces.py`) para no depender directo de tecnología concreta.
 - Builder (`domain/builders.py`) para construir reservas de forma controlada.
 
-**Por qué así:** el negocio (citas, horarios, duración, código) debe mantenerse estable aunque cambie la API o la base de datos.
+**Justificación técnica:**
+- concentra invariantes de negocio,
+- evita dependencia directa de transporte HTTP,
+- habilita inversión de dependencias mediante interfaces.
 
-> Si mañana cambias de Django ORM a otra tecnología, la idea del negocio sigue igual.
+Esto permite que cambios en API o infraestructura no obliguen a rediseñar reglas del negocio.
 
 ### 1.3 `aurora_studio_app/services.py` (casos de uso)
 
-Aquí está el "cómo funciona" el negocio:
+Implementa la **capa de aplicación** y orquesta casos de uso:
 - crear reserva completa,
 - validar disponibilidad,
 - consultar horarios disponibles,
 - cancelar por correo + código.
 
-**Por qué así:** para que la lógica no quede repartida en views o serializers.
-
-> Resultado: es más fácil probar, mantener y explicar el sistema (SRP).
+**Justificación técnica:**
+- centraliza coordinación entre dominio, repositorios y servicios externos,
+- evita lógica de negocio en controladores,
+- facilita pruebas unitarias y de integración.
 
 ### 1.4 `aurora_studio_app/infra/` (detalles técnicos)
 
@@ -54,29 +64,31 @@ Esta carpeta contiene implementaciones concretas:
 - `servicios.py`: clases concretas (notificación, generador de código).
 - `gateaways.py`: adaptadores para integraciones externas.
 
-**Por qué así:** si cambia la tecnología (proveedor email, forma de persistir), no tienes que reescribir reglas de negocio.
+**Justificación técnica:**
+- encapsula implementaciones concretas,
+- permite sustituir proveedores o adaptadores sin alterar la capa de aplicación,
+- soporta evolución tecnológica con impacto controlado.
 
 ### 1.5 `aurora_studio_app/views.py` + `aurora_studio_app/api/` (entrada/salida)
 
-Esta capa recibe peticiones y entrega respuestas:
+Corresponde a la **capa de presentación** y exposición del sistema:
 - `views.py`: flujo web con plantillas.
 - `api/serializers.py`: valida y transforma datos.
 - `api/views.py`: endpoints con APIView y status HTTP.
 - `api/urls.py`: define rutas del API.
 
-**Por qué así:** se separa la lógica de transporte (HTTP, JSON, formularios) del negocio.
+**Justificación técnica:**
+- desacopla protocolos de entrada/salida de la lógica de negocio,
+- permite coexistencia de interfaz web y API REST sobre el mismo núcleo funcional,
+- mantiene consistencia de reglas al reutilizar la capa de servicios.
 
----
-
-### Resumen simple de la estructura
+### Resumen técnico de la estructura
 
 - **Config (`aurora_studio/`)**: cómo arranca el sistema.
 - **Dominio (`models.py` + `domain/`)**: qué entidades y reglas existen.
 - **Servicios (`services.py`)**: cómo se ejecutan los casos de uso.
 - **Infra (`infra/`)**: con qué tecnología se conecta (BD, notificaciones).
 - **Presentación (`views.py` + `api/`)**: cómo entra/sale la información.
-
-Esta separación fue elegida porque reduce acoplamiento, mejora legibilidad y permite escalar el proyecto sin mezclar responsabilidades.
 
 ---
 
