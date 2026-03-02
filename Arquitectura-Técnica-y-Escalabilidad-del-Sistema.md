@@ -14,18 +14,9 @@ La distribución de carpetas responde a un modelo en cinco bloques: **configurac
 
 ### 1.1 `aurora_studio/` (configuración global)
 
-Aquí vive la configuración del proyecto Django:
-- `settings.py`
-- `urls.py`
-- `wsgi.py` / `asgi.py`
+Aquí vive la configuración del proyecto Django.
 
 **Responsabilidad técnica:** inicialización del framework, parámetros globales y enrutamiento raíz.
-
-**Incluye:**
-- registro de apps y middleware,
-- settings de base de datos y correo,
-- bootstrap WSGI/ASGI,
-- punto de entrada de URLConf.
 
 No debe contener lógica de dominio ni reglas de negocio.
 
@@ -82,17 +73,7 @@ Corresponde a la **capa de presentación** y exposición del sistema:
 - permite coexistencia de interfaz web y API REST sobre el mismo núcleo funcional,
 - mantiene consistencia de reglas al reutilizar la capa de servicios.
 
-### Resumen técnico de la estructura
-
-- **Config (`aurora_studio/`)**: cómo arranca el sistema.
-- **Dominio (`models.py` + `domain/`)**: qué entidades y reglas existen.
-- **Servicios (`services.py`)**: cómo se ejecutan los casos de uso.
-- **Infra (`infra/`)**: con qué tecnología se conecta (BD, notificaciones).
-- **Presentación (`views.py` + `api/`)**: cómo entra/sale la información.
-
----
-
-## 2. Preparación para API Gateway (visión de escalabilidad)
+## 2. Preparación para API Gateway
 
 El sistema ya está diseñado para funcionar detrás de un API Gateway por estas razones:
 
@@ -113,9 +94,6 @@ El sistema ya está diseñado para funcionar detrás de un API Gateway por estas
 4. **Escalado horizontal**
    - Al exponer API stateless y separar persistencia en repositorios, se pueden correr múltiples instancias detrás de balanceador/gateway.
 
-5. **Políticas transversales delegables al gateway**
-   - Rate limiting, autenticación centralizada, trazabilidad, versionado, CORS y métricas.
-
 ---
 
 ## 3. Diagrama de secuencia (solo funcionalidad más compleja)
@@ -131,5 +109,5 @@ Es la más compleja porque integra validación, cálculo de duración, disponibi
 - Service Layer obligatorio: implementado.
 - Builder para `Reserva`: implementado.
 - Factory de notificaciones: implementado.
-- APIView + Serializers + códigos HTTP (`201/400/404/409`): implementado.
+- APIView + Serializers + códigos HTTP: implementado.
 - Cancelación por correo + código: implementado.
