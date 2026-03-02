@@ -1,4 +1,4 @@
-# Wiki Técnica
+# Implementación del Patrón Creacional
 
 Implementación del Patrón Creacional  
 Módulo: Crear Reserva
