@@ -1,4 +1,4 @@
-# Wiki Técnica - Aurora Studio
+# Arquitectura Técnica y Escalabilidad del Sistema
 
 ## 1. Justificación de la estructura de carpetas
 
