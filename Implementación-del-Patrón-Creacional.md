@@ -39,7 +39,7 @@ elif tipo == "mock":
 
 Interacción Vista, Servicio, Builder
 
-<img width="949" height="859" alt="image" src="https://github.com/user-attachments/assets/7192c983-17d2-48de-b011-7f6ca67805d5" />
+<img width="850" alt="image" src="https://github.com/user-attachments/assets/97c30d34-7d1e-480d-a29b-8a003a0d9162" />
 
 El usuario envía la solicitud `POST /api/reservas/` a `ReservaCreateAPIView`.  
 La vista no contiene lógica de negocio: valida entrada y delega al servicio.  
@@ -57,5 +57,5 @@ Se persiste el agregado de reserva con `guardar_reserva_con_detalles(...)`, mant
 
 **Diagrama De Clases**
 
-<img width="1492" height="708" alt="image" src="https://github.com/user-attachments/assets/1aebbdba-4c73-46cb-a8e2-19f9dba801eb" />
+<img width="1492" alt="image" src="https://github.com/user-attachments/assets/1aebbdba-4c73-46cb-a8e2-19f9dba801eb" />
 
