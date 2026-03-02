@@ -39,7 +39,7 @@ elif tipo == "mock":
 
 Interacción Vista, Servicio, Builder
 
-<img width="850" alt="image" src="https://github.com/user-attachments/assets/97c30d34-7d1e-480d-a29b-8a003a0d9162" />
+<img width="850" alt="image" src="https://github.com/user-attachments/assets/777fff8d-485a-45f9-af0f-d4d3b8e89837" />
 
 El usuario envía la solicitud `POST /api/reservas/` a `ReservaCreateAPIView`.  
 La vista no contiene lógica de negocio: valida entrada y delega al servicio.  
