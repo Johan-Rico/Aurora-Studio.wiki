@@ -18,3 +18,5 @@ El módulo de notificaciones es buen candidato para estrangular porque depende d
 ```
 # Código
 ```
+
+<img width="3679" height="1080" alt="mermaid-diagram-2026-04-13-205041" src="https://github.com/user-attachments/assets/754f3570-4267-404d-a4a6-22999c53d8a2" />
