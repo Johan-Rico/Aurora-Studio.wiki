@@ -13,10 +13,11 @@
 **Justificación:**
 El módulo de notificaciones es buen candidato para estrangular porque depende de servicios externos, puede tener reintentos y picos de envío, y no debería bloquear el flujo de creación de reservas. Al separarlo, Django se enfoca en la lógica principal de negocio (reservas/disponibilidad) y las notificaciones se procesan de forma aislada y escalable.
 
+## Diagrama de Arquitectura
+<img width="1500" alt="diagrama" src="https://github.com/user-attachments/assets/754f3570-4267-404d-a4a6-22999c53d8a2" />
+
 ## Solución Arquitectónica (Snippet Nginx)
 
 ```
 # Código
 ```
-
-<img width="3679" height="1080" alt="mermaid-diagram-2026-04-13-205041" src="https://github.com/user-attachments/assets/754f3570-4267-404d-a4a6-22999c53d8a2" />
